@@ -1,0 +1,76 @@
+<aside class="w-64 bg-white h-screen fixed left-0 top-0 shadow-lg flex flex-col">
+  <!-- Logo -->
+  <div class="p-4">
+    <div class="flex items-center gap-3">
+      <img src="/dedukt-logo.svg" alt="Dedukt-logo" class="w-[120px] h-[40px]" />
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="flex-1 px-2 py-4">
+    <ul class="space-y-2">
+      <li>
+        <a
+          routerLink="/home"
+          routerLinkActive="bg-blue-50 text-blue-600"
+          class="flex items-center gap-2 px-4 py-3 rounded-lg text-gray-700 hover:bg-gray-100 transition text-base font-medium"
+          [style.color]="colors.textLight"
+        >
+          <img src="/home-icon.svg" alt="home-icon" class="w-5 h-5" />
+          Home
+        </a>
+      </li>
+      <li>
+        <a
+          routerLink="/sources"
+          routerLinkActive="bg-blue-50 text-blue-600"
+          class="flex items-center gap-2 px-4 py-3 rounded-lg text-gray-700 hover:bg-gray-100 transition text-base font-medium"
+          [style.color]="colors.textLight"
+        >
+          <img src="/source-icon.svg" alt="source-icon" class="w-5 h-5" />
+          Source Management
+        </a>
+      </li>
+      <li>
+        <a
+          routerLink="/transactions"
+          routerLinkActive="bg-blue-50 text-blue-600"
+          class="flex items-center gap-2 px-4 py-3 rounded-lg text-gray-700 hover:bg-gray-100 transition text-base font-medium"
+          [style.color]="colors.textLight"
+        >
+          <img src="/log-icon.svg" alt="log-icon" class="w-5 h-5" />
+          Transaction Log
+        </a>
+      </li>
+      <li>
+        <a
+          routerLink="/settings"
+          routerLinkActive="bg-[#F0F9FF] text-[#026AA2] font-medium"
+          class="flex items-center gap-2 px-4 py-3 bg-[#F0F9FF] rounded-lg text-[#026AA2] transition text-base font-medium"
+        >
+          <img src="/settings-icon.svg" alt="settings-icon" class="w-5 h-5" />
+          Settings
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- User Profile -->
+  <div class="p-4 space-y-4">
+    <img src="/Divider.svg" alt="divider" class="w-full h-1" />
+    <div class="flex items-center gap-3">
+      <div
+        class="w-10 h-10 rounded-full bg-[#F0F9FF] flex items-center justify-center text-base text-[#0086C9] font-bold"
+      >
+        PO
+      </div>
+      <div class="flex flex-col">
+        <div class="flex items-center space-x-10">
+          <p class="text-sm font-bold" [style.color]="colors.textDark">Paschal Okafor</p>
+          <img src="/logout-icon.svg" alt="settings-icon" class="w-7 h-7" />
+        </div>
+        <p class="text-xs font-normal" [style.color]="colors.textLight">paschal@dedukt.com</p>
+      </div>
+    </div>
+  </div>
+</aside>

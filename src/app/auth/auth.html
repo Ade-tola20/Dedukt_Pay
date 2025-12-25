@@ -1,0 +1,207 @@
+<!-- src/app/auth/auth.component.html -->
+
+<div *ngIf="showToast" class="fixed top-4 right-4 z-50 animate-fade-in">
+  <div
+    class="bg-white rounded-lg shadow-2xl px-4 py-2 flex items-center gap-4 min-w-80 border border-gray-200"
+  >
+    <!-- Green Checkmark Circle -->
+    <div class="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center flex-shrink-0">
+      <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+      </svg>
+    </div>
+
+    <!-- Messages -->
+    <div class="flex-1 space-y-1">
+      <p class="text-xs font-medium">Login Successful</p>
+      <p class="text-xs" [style.color]="colors.textLight">Redirecting to Homepage</p>
+    </div>
+
+    <!-- Close Button -->
+    <button
+      type="button"
+      (click)="closeToast()"
+      class="text-gray-400 hover:text-gray-600 transition-colors cursor-pointer"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M6 18L18 6M6 6l12 12"
+        />
+      </svg>
+    </button>
+  </div>
+</div>
+<div
+  class="min-h-screen bg-gray-50 flex items-center justify-center px-4 py-12"
+  [style.background-color]="colors.bgLight"
+>
+  <div class="max-w-xl w-full">
+    <div class="bg-white rounded-2xl shadow-lg px-8 pt-5 pb-6">
+      <!-- Logo -->
+      <div class="flex justify-center my-2">
+        <img src="/dedukt-logo.svg" alt="error" class="w-[120px] h-[40px]" />
+      </div>
+
+      <!-- Heading & Subtext -->
+      <div class="text-center mb-2">
+        <h2 class="text-2xl font-semibold" [style.color]="colors.textDark">
+          Log in to your account
+        </h2>
+        <p class="text-xs font-medium mt-2" [style.color]="colors.textLight">
+          Welcome back! Please enter your details.
+        </p>
+      </div>
+
+      <!-- Reactive Form -->
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-6">
+        <!-- Email -->
+        <div>
+          <label class="block text-sm font-medium mb-2" [style.color]="colors.textDark">
+            Email
+          </label>
+          <input
+            type="email"
+            formControlName="email"
+            placeholder="Enter your email"
+            class="w-full px-4 py-1.5 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+            [class.border-red-500]="
+              emailServerError ||
+              (loginForm.get('email')?.invalid && loginForm.get('email')?.touched)
+            "
+            [style.border-color]="
+              !emailServerError &&
+              !(loginForm.get('email')?.invalid && loginForm.get('email')?.touched)
+                ? colors.borderLight
+                : ''
+            "
+          />
+
+          <!-- Email Error Message -->
+          <p *ngIf="emailServerError" class="mt-2 text-sm text-red-600 flex items-center gap-1">
+            Incorrect email, kindly check and try again
+          </p>
+        </div>
+
+        <!-- Password -->
+        <div>
+          <label class="block text-sm font-medium mb-2" [style.color]="colors.textDark">
+            Password
+          </label>
+          <div class="relative">
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="••••••••"
+              class="w-full px-4 py-1.5 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent pr-12 transition-all duration-200"
+              [class.border-red-500]="
+                passwordServerError ||
+                (loginForm.get('password')?.invalid && loginForm.get('password')?.touched)
+              "
+              [style.border-color]="
+                !passwordServerError &&
+                !(loginForm.get('password')?.invalid && loginForm.get('password')?.touched)
+                  ? colors.borderLight
+                  : ''
+              "
+            />
+
+            <!-- Icon: Eye (normal) or Red Warning (error) -->
+            <button
+              type="button"
+              (click)="togglePassword()"
+              class="absolute inset-y-0 right-0 pr-4 flex items-center transition-colors"
+              [class.text-red-500]="passwordServerError"
+              [class.text-gray-400]="!passwordServerError"
+              [class.hover:text-red-600]="passwordServerError"
+              [class.hover:text-gray-600]="!passwordServerError"
+            >
+              <!-- Red Warning Icon when password is wrong -->
+              <img
+                *ngIf="passwordServerError"
+                src="/alert-circle.svg"
+                alt="error"
+                class="w-5 h-5"
+              />
+
+              <!-- Eye Icons when no error -->
+              <svg
+                *ngIf="!passwordServerError"
+                class="h-5 w-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  *ngIf="!showPassword"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                />
+                <path
+                  *ngIf="!showPassword"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                />
+                <path
+                  *ngIf="showPassword"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0L9.88 9.88m-.59-.59L18.5 18.5"
+                />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Password Error Message -->
+          <p *ngIf="passwordServerError" class="mt-2 text-sm text-red-600 flex items-center gap-1">
+            Incorrect password, kindly check and try again
+          </p>
+        </div>
+
+        <!-- Remember & Forgot -->
+        <div class="flex items-center justify-between">
+          <label class="flex items-center cursor-pointer">
+            <input
+              type="checkbox"
+              formControlName="remember"
+              class="h-4 w-4 rounded border-gray-300 focus:ring-blue-500 transition-colors"
+              [class.text-blue-600]="loginForm.get('remember')?.value"
+              [class.border-blue-600]="loginForm.get('remember')?.value"
+            />
+            <span class="ml-2 text-sm" [style.color]="colors.textLight">
+              Remember for 30 days
+            </span>
+          </label>
+          <a
+            routerLink="/forgot-password"
+            (click)="$event.preventDefault(); $event.stopPropagation()"
+            class="text-sm font-medium cursor-pointer"
+            [style.color]="colors.primaryBlue"
+          >
+            Forgot password
+          </a>
+        </div>
+
+        <!-- Sign In Button - Changes to primaryBlue when form is valid -->
+        <button
+          type="submit"
+          [disabled]="!isFormValid"
+          class="w-full py-2 rounded-md font-medium transition-all duration-200 disabled:opacity-60 cursor-pointer"
+          [class.bg-gray-300]="!isFormValid"
+          [class.text-gray-700]="!isFormValid"
+          [style.background-color]="isFormValid ? colors.primaryBlue : colors.buttonBg"
+          [style.color]="isFormValid ? 'white' : colors.textDark"
+        >
+          Sign In
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,363 @@
+<div class="flex min-h-screen bg-gray-50 flex-col lg:flex-row">
+  <!-- Sidebar -->
+  <app-sidebar></app-sidebar>
+
+  <!-- Main Content -->
+  <main class="flex-1 lg:ml-64 p-4 sm:p-6 lg:p-8">
+    <!-- Success Toast -->
+    <div *ngIf="showToast" class="fixed top-4 left-4 right-4 sm:left-auto sm:right-4 z-50 animate-fade-in">
+      <div
+        class="bg-white rounded-lg shadow-2xl px-4 sm:px-6 py-4 flex items-center gap-4 min-w-full sm:min-w-80 border border-gray-200"
+      >
+        <!-- Green Checkmark Circle -->
+        <div
+          class="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center flex-shrink-0"
+        >
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="3"
+              d="M5 13l4 4L19 7"
+            />
+          </svg>
+        </div>
+
+        <!-- Messages -->
+        <div class="flex-1 space-y-1">
+          <p class="text-xs font-medium">Changes Saved</p>
+          <p class="text-xs" [style.color]="colors.textLight">Your latest updates have been applied.</p>
+        </div>
+
+        <!-- Close Button -->
+        <button
+          type="button"
+          (click)="closeToast()"
+          class="text-gray-400 hover:text-gray-600 transition-colors"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <h1 class="text-2xl sm:text-3xl font-semibold mb-6 sm:mb-8" [style.color]="colors.textDark">
+      Settings
+    </h1>
+
+    <div class="space-y-6 sm:space-y-8">
+      <!-- Initiation Day -->
+      <div class="p-1">
+        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4">
+          <div class="flex-1">
+            <h3 class="text-xl sm:text-2xl font-semibold" [style.color]="colors.textDark">
+              Initiation Day
+            </h3>
+            <p class="text-sm font-normal mt-1" [style.color]="colors.textLight">
+              Disbursement initiation date (Day of the month)
+            </p>
+
+            <!-- View Mode -->
+            <div *ngIf="!editingInitiation" class="mt-4">
+              <p class="text-2xl font-semibold" [style.color]="colors.textDark">
+                {{ initiationDay }}
+              </p>
+            </div>
+
+            <!-- Edit Mode -->
+            <div *ngIf="editingInitiation" class="mt-4">
+              <div
+                class="inline-flex items-center border rounded-lg overflow-hidden"
+                [style.border-color]="colors.borderLight"
+              >
+                <input
+                  type="number"
+                  [(ngModel)]="tempInitiationDay"
+                  min="1"
+                  max="31"
+                  class="w-18 px-3 py-2 text-center text-2xl font-semibold outline-none"
+                  [style.color]="colors.textDark"
+                />
+                <div class="flex">
+                  <button
+                    type="button"
+                    (click)="tempInitiationDay = tempInitiationDay - 1 < 1 ? 1 : tempInitiationDay - 1"
+                    class="px-1 py-1 bg-gray-100 hover:bg-gray-200"
+                  >
+                    <img src="/reduce-icon.svg" alt="edit" class="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    (click)="tempInitiationDay = tempInitiationDay + 1 > 31 ? 31 : tempInitiationDay + 1"
+                    class="px-1 py-1 bg-gray-100 hover:bg-gray-200"
+                  >
+                    <img src="/add-icon.svg" alt="edit" class="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Edit / Save Button -->
+          <button
+            (click)="toggleInitiationEdit()"
+            class="flex items-center gap-2 px-4 py-2 rounded-lg font-medium text-xs transition-all cursor-pointer self-start sm:self-center sm:mt-0 lg:mt-16"
+            [class.bg-[#0BA5EC]]="editingInitiation"
+            [class.text-white]="editingInitiation"
+            [class.bg-[#F0F9FF]]="!editingInitiation"
+            [class.text-[#0BA5EC]]="!editingInitiation"
+          >
+            {{ editingInitiation ? 'Save Changes' : 'Edit' }}
+            <img *ngIf="!editingInitiation" src="/edit-icon.svg" alt="edit" class="w-4 h-4" />
+            <img *ngIf="editingInitiation" src="/check-icon.svg" alt="save" class="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+
+      <img src="/line.svg" alt="divider" class="w-full" />
+
+      <!-- Repeat the same pattern for Commencement Day and End Day -->
+      <!-- Commencement Day -->
+      <div class="p-1">
+        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4">
+          <div class="flex-1">
+            <h3 class="text-lg sm:text-xl font-semibold" [style.color]="colors.textDark">
+              Commencement Day
+            </h3>
+            <p class="text-sm font-normal mt-1" [style.color]="colors.textLight">
+              Disbursement first date (Day of the month)
+            </p>
+
+            <div *ngIf="!editingCommencement" class="mt-4">
+              <p class="text-2xl font-semibold" [style.color]="colors.textDark">
+                {{ commencementDay }}
+              </p>
+            </div>
+
+            <div *ngIf="editingCommencement" class="mt-4">
+              <div
+                class="inline-flex items-center border rounded-lg overflow-hidden"
+                [style.border-color]="colors.borderLight"
+              >
+                <input
+                  type="number"
+                  [(ngModel)]="tempCommencementDay"
+                  min="1"
+                  max="31"
+                  class="w-18 px-3 py-2 text-center text-2xl font-semibold outline-none"
+                  [style.color]="colors.textDark"
+                />
+                <div class="flex">
+                  <button
+                    type="button"
+                    (click)="tempCommencementDay = tempCommencementDay - 1 < 1 ? 1 : tempCommencementDay - 1"
+                    class="px-1 py-1 bg-gray-100 hover:bg-gray-200"
+                  >
+                    <img src="/reduce-icon.svg" alt="edit" class="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    (click)="tempCommencementDay = tempCommencementDay + 1 > 31 ? 31 : tempCommencementDay + 1"
+                    class="px-1 py-1 bg-gray-100 hover:bg-gray-200"
+                  >
+                    <img src="/add-icon.svg" alt="edit" class="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button
+            (click)="toggleCommencementEdit()"
+            class="flex items-center gap-2 px-4 py-2 rounded-lg font-medium text-xs transition-all cursor-pointer self-start sm:self-center sm:mt-0 lg:mt-16"
+            [class.bg-[#0BA5EC]]="editingCommencement"
+            [class.text-white]="editingCommencement"
+            [class.bg-[#F0F9FF]]="!editingCommencement"
+            [class.text-[#0BA5EC]]="!editingCommencement"
+          >
+            {{ editingCommencement ? 'Save Changes' : 'Edit' }}
+            <img *ngIf="!editingCommencement" src="/edit-icon.svg" alt="edit" class="w-4 h-4" />
+            <img *ngIf="editingCommencement" src="/check-icon.svg" alt="save" class="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+
+      <img src="/line.svg" alt="divider" class="w-full" />
+
+      <!-- End Day -->
+      <div class="p-1">
+        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4">
+          <div class="flex-1">
+            <h3 class="text-lg sm:text-xl font-semibold" [style.color]="colors.textDark">End Day</h3>
+            <p class="text-sm font-normal mt-1" [style.color]="colors.textLight">
+              Disbursement last date (Day of the month)
+            </p>
+
+            <div *ngIf="!editingEnd" class="mt-4">
+              <p class="text-2xl font-semibold" [style.color]="colors.textDark">
+                {{ endDay }}
+              </p>
+            </div>
+
+            <div *ngIf="editingEnd" class="mt-4">
+              <div
+                class="inline-flex items-center border rounded-lg overflow-hidden"
+                [style.border-color]="colors.borderLight"
+              >
+                <input
+                  type="number"
+                  [(ngModel)]="tempEndDay"
+                  min="1"
+                  max="31"
+                  class="w-18 px-3 py-2 text-center text-2xl font-semibold outline-none"
+                  [style.color]="colors.textDark"
+                />
+                <div class="flex">
+                  <button
+                    type="button"
+                    (click)="tempEndDay = tempEndDay - 1 < 1 ? 1 : tempEndDay - 1"
+                    class="px-1 py-1 bg-gray-100 hover:bg-gray-200"
+                  >
+                    <img src="/reduce-icon.svg" alt="edit" class="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    (click)="tempEndDay = tempEndDay + 1 > 31 ? 31 : tempEndDay + 1"
+                    class="px-1 py-1 bg-gray-100 hover:bg-gray-200"
+                  >
+                    <img src="/add-icon.svg" alt="edit" class="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button
+            (click)="toggleEndEdit()"
+            class="flex items-center gap-2 px-4 py-2 rounded-lg font-medium text-xs transition-all cursor-pointer self-start sm:self-center sm:mt-0 lg:mt-16"
+            [class.bg-[#0BA5EC]]="editingEnd"
+            [class.text-white]="editingEnd"
+            [class.bg-[#F0F9FF]]="!editingEnd"
+            [class.text-[#0BA5EC]]="!editingEnd"
+          >
+            {{ editingEnd ? 'Save Changes' : 'Edit' }}
+            <img *ngIf="!editingEnd" src="/edit-icon.svg" alt="edit" class="w-4 h-4" />
+            <img *ngIf="editingEnd" src="/check-icon.svg" alt="save" class="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+
+      <img src="/line.svg" alt="divider" class="w-full" />
+
+      <!-- Notification Channel -->
+      <div class="p-1">
+        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4">
+          <div class="flex-1">
+            <h3 class="text-lg sm:text-xl font-semibold" [style.color]="colors.textDark">
+              Notification Channel
+            </h3>
+            <p class="text-sm font-normal mt-1" [style.color]="colors.textLight">
+              Channel used to receive major notification (email or slack)
+            </p>
+
+            <!-- View Mode -->
+            <div *ngIf="!editingNotification" class="mt-4">
+              <p class="text-2xl font-semibold" [style.color]="colors.textDark">
+                {{ selectedChannel === 'slack' ? 'Slack' : 'Email' }}
+              </p>
+              <div
+                *ngIf="selectedChannel === 'email' && emails.length > 0"
+                class="mt-3 flex flex-wrap gap-2"
+              >
+                <span
+                  *ngFor="let email of emails"
+                  class="inline-flex items-center px-3 py-1 rounded-lg text-sm font-medium bg-[#FAFAFA] gap-2"
+                  [style.color]="colors.textDark"
+                >
+                  <img src="/ellipse.svg" alt="edit" class="w-2 h-2" />
+                  {{ email }}
+                </span>
+              </div>
+            </div>
+
+            <!-- Edit Mode -->
+            <div *ngIf="editingNotification" class="mt-4 space-y-4">
+              <select
+                [(ngModel)]="selectedChannel"
+                class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                [style.border-color]="colors.borderLight"
+              >
+                <option value="email">Email</option>
+                <option value="slack">Slack</option>
+              </select>
+
+              <div *ngIf="selectedChannel === 'email'" class="space-y-4">
+                <div
+                  *ngFor="let email of emails; let i = index; trackBy: trackByEmailIndex"
+                  class="flex items-center gap-3"
+                >
+                  <input
+                    type="email"
+                    [(ngModel)]="emails[i]"
+                    placeholder="Enter email"
+                    class="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    [style.border-color]="colors.borderLight"
+                  />
+                  <button
+                    *ngIf="emails.length > 1"
+                    (click)="removeEmail(i)"
+                    class="text-red-500 hover:text-red-700 p-1"
+                  >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M6 18L18 6M6 6l12 12"
+                      />
+                    </svg>
+                  </button>
+                </div>
+
+                <button
+                  (click)="addEmailInput()"
+                  class="text-[#0BA5EC] hover:text-blue-700 font-medium text-sm flex items-center gap-1"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 4v16m8-8H4"
+                    />
+                  </svg>
+                  Add more
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Edit / Save Button -->
+          <button
+            (click)="toggleNotificationEdit()"
+            class="flex items-center gap-2 px-4 py-2 rounded-lg font-medium text-xs transition-all cursor-pointer self-start sm:self-center sm:mt-0 lg:mt-16"
+            [class.bg-[#0BA5EC]]="editingNotification"
+            [class.text-white]="editingNotification"
+            [class.bg-[#F0F9FF]]="!editingNotification"
+            [class.text-[#0BA5EC]]="!editingNotification"
+          >
+            {{ editingNotification ? 'Save Changes' : 'Edit' }}
+            <img *ngIf="!editingNotification" src="/edit-icon.svg" alt="edit" class="w-4 h-4" />
+            <img *ngIf="editingNotification" src="/check-icon.svg" alt="save" class="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
